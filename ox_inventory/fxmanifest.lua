@@ -1,5 +1,4 @@
--- Looking for more free scripts? Check out our community : https://lxrdev.com/Community/free-scripts
--- Join our Discord : https://discord.com/invite/R9KgyCkXJp
+--By DevKarimi
 
 fx_version 'cerulean'
 use_experimental_fxv2_oal 'yes'
