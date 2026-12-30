@@ -5,11 +5,11 @@ import useNuiEvent from '../../hooks/useNuiEvent';
 import InventorySlot from './InventorySlot';
 
 const equipmentSlots = [
-  { slot: 1, label: 'PRIMARY', position: 'primary' },
-  { slot: 2, label: 'SECONDARY', position: 'secondary' },
-  { slot: 3, label: 'UTILITY', position: 'utility' },
-  { slot: 4, label: 'GEAR', position: 'gear' },
-  { slot: 5, label: 'POCKET', position: 'pocket' },
+  { slot: 1, label: 'Hand 1', position: 'primary' },
+  { slot: 2, label: 'Hand 2', position: 'secondary' },
+  { slot: 3, label: 'Hand 3', position: 'utility' },
+  { slot: 4, label: 'Hand 4', position: 'gear' },
+  { slot: 5, label: 'Pocket', position: 'pocket' },
 ] as const;
 
 const isVestItem = (itemName: string) => /armou?r|vest|bulletproof/.test(itemName.toLowerCase());
@@ -78,7 +78,7 @@ const CharacterEquipment: React.FC = () => {
     <section className={`character-panel ${isInjured ? 'character-panel--injured' : ''}`} aria-label="Equipment slots">
       <div className="character-panel-header">
         <p>Equipment</p>
-        <span>Drag items here</span>
+        <span>Drag to equip</span>
       </div>
 
       <div className="character-visual">
@@ -116,28 +116,19 @@ const CharacterEquipment: React.FC = () => {
             </div>
           );
         })}
-      </div>
 
-      <div className="vest-slot-panel">
-        <div className="vest-slot-copy">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m8 4 4-2 4 2 3 4-3 2v10H8V10L5 8l3-4Z" />
-            <path d="M10 3.2 12 7l2-3.8M8 11h8" />
-          </svg>
-          <div>
-            <p>Armour vest</p>
-            <span>Vest item only</span>
+        <div className="equipment-slot equipment-slot--vest">
+          <span className="equipment-slot-label">Vest</span>
+          <div className="equipment-slot-target">
+            <InventorySlot
+              item={vestItem}
+              inventoryType={inventory.type}
+              inventoryGroups={inventory.groups}
+              inventoryId={inventory.id}
+              acceptItem={isVestItem}
+            />
+            <kbd>6</kbd>
           </div>
-        </div>
-        <div className="vest-slot-target">
-          <InventorySlot
-            item={vestItem}
-            inventoryType={inventory.type}
-            inventoryGroups={inventory.groups}
-            inventoryId={inventory.id}
-            acceptItem={isVestItem}
-          />
-          <kbd>6</kbd>
         </div>
       </div>
     </section>

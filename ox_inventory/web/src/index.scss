@@ -184,10 +184,10 @@ kbd {
   }
 
   span {
-    color: rgba(158, 228, 236, 0.4);
+    color: rgba(158, 228, 236, 0.3);
     font-size: 8.5px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
   }
 }
 
@@ -273,7 +273,6 @@ kbd {
   background-size: 66%;
   color: $text-dim;
   image-rendering: -webkit-optimize-contrast;
-  box-shadow: inset 0 1px 0 rgba(158, 228, 236, 0.05);
   transition:
     background-color 130ms $ease,
     border-color 130ms $ease;
@@ -553,12 +552,10 @@ kbd {
 .equipment-slot-label {
   display: block;
   margin-bottom: 4px;
-  color: rgba(158, 228, 236, 0.4);
-  font-size: 6.5px;
+  color: rgba(158, 228, 236, 0.45);
+  font-size: 7.5px;
   font-weight: 600;
-  letter-spacing: 0.1em;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .equipment-slot-target {
@@ -602,67 +599,11 @@ kbd {
   transform: translateX(-50%);
 }
 
-/* Dedicated slot 6 for armour/vest items. */
-.vest-slot-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-  padding: 6px 8px;
-  border: 1px solid rgba(158, 228, 236, 0.08);
-  border-radius: $r-chip;
-  background: rgba(13, 42, 48, 0.2);
-}
-
-.vest-slot-copy {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-
-  > svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: rgba(158, 228, 236, 0.45);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.4;
-  }
-
-  p {
-    margin: 0;
-    color: rgba(232, 246, 247, 0.85);
-    font-size: 10px;
-    font-weight: 600;
-  }
-
-  span {
-    display: block;
-    margin-top: 2px;
-    color: rgba(158, 228, 236, 0.34);
-    font-size: 8.5px;
-  }
-}
-
-.vest-slot-target {
-  position: relative;
-
-  .inventory-slot {
-    width: $equipmentSize;
-    height: $equipmentSize;
-  }
-
-  > kbd {
-    position: absolute;
-    top: -4px;
-    left: -4px;
-    z-index: 5;
-    min-width: 15px;
-    height: 15px;
-    padding: 0;
-    font-size: 7px;
-  }
+/* Slot 6: the vest is worn on the chest, so it sits over the torso. */
+.equipment-slot--vest {
+  top: 26%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 /* Drag preview ------------------------------------------------------------ */
@@ -720,7 +661,6 @@ body.inv-dragging {
   border: 1px solid rgba(158, 228, 236, 0.16);
   border-radius: $r-chip;
   background: rgba(10, 33, 39, 0.5);
-  box-shadow: inset 0 1px 0 rgba(158, 228, 236, 0.06);
   backdrop-filter: blur(10px) saturate(130%);
   -webkit-backdrop-filter: blur(10px) saturate(130%);
   animation: hotbar-row-in 200ms $ease backwards;
@@ -732,7 +672,6 @@ body.inv-dragging {
   border-style: dashed;
   border-color: rgba(158, 228, 236, 0.1);
   background: rgba(10, 33, 39, 0.22);
-  box-shadow: none;
 
   .hotbar-row-label {
     color: rgba(158, 228, 236, 0.26);
