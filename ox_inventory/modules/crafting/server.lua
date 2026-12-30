@@ -82,7 +82,6 @@ lib.callback.register('ox_inventory:openCraftingBench', function(source, id, ind
 		if left.open and left.open ~= source then
 			local inv = Inventory(left.open) --[[@as OxInventory]]
 
-			-- Why would the player inventory open with an invalid target? Can't repro but whatever.
 			if inv?.player then
 				inv:closeInventory()
 			end
@@ -122,11 +121,9 @@ lib.callback.register('ox_inventory:craftItem', function(source, id, index, reci
 			local craftedItem = Items(recipe.name)
 			local craftCount = (type(recipe.count) == 'number' and recipe.count) or (table.type(recipe.count) == 'array' and math.random(recipe.count[1], recipe.count[2])) or 1
 
-			-- Modified weight calculation
 			local newWeight = left.weight
 			local items = Inventory.Search(left, 'slots', tbl) or {}
 			---@todo new iterator or something to accept a map
-			-- First subtract weight of ingredients that will be removed
 			for name, needs in pairs(recipe.ingredients) do
 				if needs > 0 then
 					local item = Items(name)
@@ -136,7 +133,6 @@ lib.callback.register('ox_inventory:craftItem', function(source, id, index, reci
 				end
 			end
 
-			-- Add weight of crafted item
 			newWeight += (craftedItem.weight + (recipe.metadata?.weight or 0)) * craftCount
 
 			if newWeight > left.maxWeight then return false, 'cannot_carry' end
@@ -185,7 +181,6 @@ lib.callback.register('ox_inventory:craftItem', function(source, id, index, reci
 					end
 
 					if needs == 0 then break end
-					-- Player does not have enough items (ui should prevent crafting if lacking items, so this shouldn't trigger)
 					if needs > 0 and i == #slots then return end
 				end
 			end
@@ -259,7 +254,6 @@ lib.callback.register('ox_inventory:craftItem', function(source, id, index, reci
 						end
 					else
 						local removed = invSlot and Inventory.RemoveItem(left, invSlot.name, count, nil, slot)
-						-- Failed to remove item (inventory state unexpectedly changed?)
 						if not removed then hooks.success = false return end
 					end
 				end

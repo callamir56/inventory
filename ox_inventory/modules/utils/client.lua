@@ -94,9 +94,6 @@ function Utils.GetClosestPlayer()
     return targetId, targetPed
 end
 
--- Route every ox_inventory notification through ESX instead of ox_lib's
--- top-right notification UI. Accepts both legacy { text = ... } payloads and
--- ox_lib-style { description = ..., type = ... } payloads for compatibility.
 function Utils.Notify(data)
     local description
     local notifyType = 'info'
@@ -147,8 +144,6 @@ end
 RegisterNetEvent('ox_inventory:suppressItemNotifications', setNotifySuppressed)
 exports('suppressItemNotifications', setNotifySuppressed)
 
--- Item add/remove/equip messages used to be rendered by the inventory NUI.
--- They now use the same ESX notification path as every other message.
 function Utils.ItemNotify(data)
     if notifySuppressed or not client.itemnotify or type(data) ~= 'table' then return end
 
@@ -209,7 +204,6 @@ function Utils.WeaponWheel(state, override)
     SetWeaponsNoAutoreload(not state)
 
     if client.suppresspickups then
-        -- CLEAR_PICKUP_REWARD_TYPE_SUPPRESSION | SUPPRESS_PICKUP_REWARD_TYPE
         return state and N_0x762db2d380b48d04(rewardTypes) or N_0xf92099527db8e2a7(rewardTypes, true)
     end
 end

@@ -165,7 +165,6 @@ local function openInventory(source, invType, data, ignoreSecurityChecks)
                 if invType == 'trunk' then
                     local lockStatus = ignoreSecurityChecks and 0 or GetVehicleDoorLockStatus(entity)
 
-                    -- 0: no lock; 1: unlocked; 8: boot unlocked
                     if lockStatus > 1 and lockStatus ~= 8 then
                         return false, false, 'vehicle_locked'
                     end
@@ -244,8 +243,6 @@ local function openInventory(source, invType, data, ignoreSecurityChecks)
 
         if not right then return end
 
-        -- Security check to make sure the requested inventory type is the same as the found inventory
-        -- Only case where a missmatch is tolerated is for temporary stashes
         if right.type ~= invType and not (right.type == 'temp' and invType == 'stash') then
             Utils.LogExploit(source, 'openInventory', 'Attempted to open inventory with invalid inventory type.', true)
             return
@@ -491,11 +488,6 @@ lib.callback.register('ox_inventory:useItem', function(source, itemName, slot, m
                 end
             elseif not item.weapon and server.UseItem then
                 inventory.usingItem = data
-                -- This is used to call an external useItem function, i.e. ESX.UseItem
-                -- If an error is being thrown on item use there is no internal solution. We previously kept a list
-                -- of usable items which led to issues when restarting resources (for obvious reasons), but config
-                -- developers complained the inventory broke their items. Safely invoking registered item callbacks
-                -- should resolve issues, i.e. https://github.com/esx-framework/esx-legacy/commit/9fc382bbe0f5b96ff102dace73c424a53458c96e
                 return pcall(server.UseItem, source, data.name, data)
             end
 
@@ -599,7 +591,6 @@ RegisterCommand('convertinventory', function(source, args)
 
     CreateThread(convert)
 end, true)
-
 
 lib.addCommand({ 'additem', 'giveitem' }, {
     help = 'Gives an item to a player with the given id',

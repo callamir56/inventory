@@ -33,36 +33,28 @@ local invOpen = false
 local IsPedCuffed = IsPedCuffed
 local playerPed = cache.ped
 
--- Health visualisation for the character shown in the F2 inventory.
--- Weapon injuries stay highlighted until the player is fully healed.
 local bodyInjuries = {}
 local lastHealthPercent
 
 local damageBoneToBodyPart = {
-    -- Head and neck
     [31086] = 'head', [39317] = 'head', [12844] = 'head',
 
-    -- Left arm and hand
     [64729] = 'leftArm', [45509] = 'leftArm', [61163] = 'leftArm', [18905] = 'leftArm',
     [26610] = 'leftArm', [4089] = 'leftArm', [4090] = 'leftArm', [4137] = 'leftArm', [4138] = 'leftArm',
     [4153] = 'leftArm', [4154] = 'leftArm', [4169] = 'leftArm', [4170] = 'leftArm', [4185] = 'leftArm',
     [4186] = 'leftArm',
 
-    -- Right arm and hand
     [10706] = 'rightArm', [40269] = 'rightArm', [28252] = 'rightArm', [57005] = 'rightArm',
     [58866] = 'rightArm', [64016] = 'rightArm', [64017] = 'rightArm',
     [64064] = 'rightArm', [64065] = 'rightArm', [64080] = 'rightArm', [64081] = 'rightArm',
     [64096] = 'rightArm', [64097] = 'rightArm', [64112] = 'rightArm', [64113] = 'rightArm',
 
-    -- Left leg and foot
     [58271] = 'leftLeg', [63931] = 'leftLeg', [14201] = 'leftLeg', [2108] = 'leftLeg',
     [65245] = 'leftLeg', [57717] = 'leftLeg', [46078] = 'leftLeg', [23639] = 'leftLeg',
 
-    -- Right leg and foot
     [51826] = 'rightLeg', [36864] = 'rightLeg', [52301] = 'rightLeg', [20781] = 'rightLeg',
     [35502] = 'rightLeg', [24806] = 'rightLeg', [16335] = 'rightLeg', [6442] = 'rightLeg',
 
-    -- Torso and pelvis
     [11816] = 'torso', [57597] = 'torso', [23553] = 'torso', [24816] = 'torso',
     [24817] = 'torso', [24818] = 'torso',
 }
@@ -128,7 +120,6 @@ function client.isDead(ped)
         return true
     end
 
-    -- Player ped is alive and health > baseHealth (e.g. 1, 50, 90, 100 HP)
     if PlayerData.dead then
         PlayerData.dead = false
     end
@@ -321,7 +312,6 @@ function client.openInventory(inv, data)
 
 			if inv ~= 'drop' and inv ~= 'container' then
 				if (data?.id or data) == currentInventory.id then
-					-- Triggering exports.ox_inventory:openInventory('stash', 'mystash') twice in rapid succession is weird behaviour
 					return warn(("script tried to open inventory, but it is already open\n%s"):format(Citizen.InvokeNative(`FORMAT_STACK_TRACE` & 0xFFFFFFFF, nil, 0, Citizen.ResultAsString())))
 				else
 					return client.closeInventory()
@@ -329,11 +319,8 @@ function client.openInventory(inv, data)
 			end
 		end
 	elseif IsNuiFocused() then
-		-- If triggering from another nui, may need to wait for focus to end.
 		Wait(100)
 
-        -- People still complain about this being an "error" and ask "how fix" despite being a warning
-        -- for people with above room-temperature iqs to look into resource conflicts on their own.
 		-- if IsNuiFocused() then
 		-- 	warn('other scripts have nui focus and may cause issues (e.g. disable focus, prevent input, overlap inventory window)')
 		-- end
@@ -430,7 +417,6 @@ function client.openInventory(inv, data)
         return Utils.Notify({ id = accessError, type = 'error', description = locale(accessError) })
     end
 
-    -- Stash does not exist
     if not left then
         if left == false then return false end
 
@@ -440,7 +426,6 @@ function client.openInventory(inv, data)
 
         if invOpen then return client.closeInventory() end
     end
-
 
     if not cache.vehicle then
         if inv == 'player' then
@@ -562,7 +547,6 @@ lib.callback.register('ox_inventory:usingItem', function(data, noAnim)
 		if not item.disable then
 			item.disable = { combat = true }
 		elseif item.disable.combat == nil then
-			-- Backwards compatibility; you probably don't want people shooting while eating and bandaging anyway
 			item.disable.combat = true
 		end
 
@@ -673,9 +657,6 @@ local function useSlot(slot, noAnim)
 		local consume = data.consume --[[@as number?]]
 		local label = item.metadata.label or item.label --[[@as string]]
 
-		-- Naive durability check to get an early exit
-		-- People often don't call the 'useItem' export and then complain about "broken" items being usable
-		-- This won't work with degradation since we need access to os.time on the server
 		if durability and durability <= 100 and consume then
 			if durability <= 0 then
 				return Utils.Notify({ type = 'error', description = locale('no_durability', label) })
@@ -803,11 +784,6 @@ local function useSlot(slot, noAnim)
 						if cache.seat > -1 or IsVehicleStopped(cache.vehicle) then
 							TaskReloadWeapon(playerPed, true)
                         else
-                            -- This is a hacky solution for forcing ammo to properly load into the
-                            -- weapon clip while driving; without it, ammo will be added but won't
-                            -- load until the player stops doing anything. i.e. if you keep shooting,
-                            -- the weapon will not reload until the clip empties.
-                            -- And yes - for some reason RefillAmmoInstantly needs to run in a loop.
                             lib.waitFor(function()
                                 RefillAmmoInstantly(playerPed)
 
@@ -837,7 +813,6 @@ local function useSlot(slot, noAnim)
 				local componentType = data.type
 				local weaponComponents = PlayerData.inventory[currentWeapon.slot].metadata.components
 
-				-- Checks if the weapon already has the same component type attached
 				for componentIndex = 1, #weaponComponents do
 					if componentType == Items[weaponComponents[componentIndex]].type then
 						return Utils.Notify({ id = 'component_slot_occupied', type = 'error', description = locale('component_slot_occupied', componentType) })
@@ -921,7 +896,6 @@ function OnPlayerData(key, val)
 	Utils.WeaponWheel()
 end
 
--- People consistently ignore errors when one of the "modules" failed to load
 if not Utils or not Weapon or not Items or not Inventory then return end
 
 local invHotkeys = false
@@ -941,7 +915,6 @@ local function registerCommands()
 		local vehicleClass = GetVehicleClass(vehicle)
 		local checkVehicle = Vehicles.Storage[vehicleHash]
 
-		-- No storage or no glovebox
 		if (checkVehicle == 0 or checkVehicle == 2) or (not Vehicles.glovebox[vehicleClass] and not Vehicles.glovebox.models[vehicleHash]) then return end
 
 		local isOpen = client.openInventory('glovebox', { netid = NetworkGetNetworkIdFromEntity(vehicle) })
@@ -1206,7 +1179,6 @@ RegisterNetEvent('ox_inventory:inventoryConfiscated', function(message)
 	updateInventory(items, 0)
 end)
 
-
 ---@param point CPoint
 local function nearbyDrop(point)
 	if not point.instance or point.instance == currentInstance then
@@ -1221,7 +1193,6 @@ local function onEnterDrop(point)
 	if not point.instance or point.instance == currentInstance and not point.entity then
 		local model = point.model or client.dropmodel
 
-        -- Prevent breaking inventory on invalid point.model instead use default client.dropmodel
         if not IsModelValid(model) and not IsModelInCdimage(model) then
             model = client.dropmodel
         end
@@ -1323,7 +1294,6 @@ local function setStateBagHandler(stateId)
 		currentInstance = value
 
 		if client.drops then
-			-- Iterate over known drops and remove any points in a different instance (ignoring no instance)
 			for dropId, point in pairs(client.drops) do
 				if point.instance then
 					if point.instance ~= value then
@@ -1334,7 +1304,6 @@ local function setStateBagHandler(stateId)
 
 						point:remove()
 					else
-						-- Recreate the drop using data from the old point
 						createDrop(dropId, point)
 					end
 				end

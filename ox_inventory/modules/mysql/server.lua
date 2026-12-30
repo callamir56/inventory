@@ -59,7 +59,6 @@ Citizen.CreateThreadNow(function()
 			UNIQUE KEY `owner` (`owner`,`name`)
 		)]])
     else
-        -- Shouldn't be needed anymore; was used for some data conversion for v2.5.0 (back in March 2022)
         -- result = MySQL.query.await("SELECT owner, name FROM ox_inventory WHERE NOT owner = ''")
 
         -- if result and next(result) then

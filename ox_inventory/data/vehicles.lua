@@ -1,8 +1,4 @@
 return {
-	-- 0	vehicle has no storage
-	-- 1	vehicle has no trunk storage
-	-- 2	vehicle has no glovebox storage
-	-- 3	vehicle has trunk in the hood
 	Storage = {
 		[`jester`] = 3,
 		[`adder`] = 3,
@@ -35,7 +31,6 @@ return {
 		[`trophytruck2`] = 0,
 	},
 
-	-- slots, maxWeight; default weight is 8000 per slot
 	glovebox = {
 		[0] = {11, 88000},		-- Compact
 		[1] = {11, 88000},		-- Sedan
@@ -76,9 +71,6 @@ return {
 		[10] = {51, 408000},	-- Industrial
 		[11] = {41, 328000},	-- Utility
 		[12] = {61, 488000},	-- Van
-		-- [14] -- Boat
-		-- [15] -- Helicopter
-		-- [16] -- Plane
 		[17] = {41, 328000},	-- Service
 		[18] = {41, 328000},	-- Emergency
 		[19] = {41, 328000},	-- Military

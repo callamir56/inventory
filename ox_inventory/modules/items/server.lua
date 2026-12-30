@@ -8,7 +8,6 @@ TriggerEvent('ox_inventory:itemList', ItemList)
 
 Items.containers = require 'modules.items.containers'
 
--- Possible metadata when creating garbage
 local trash = {
 	{description = 'A discarded burger carton.', weight = 50, image = 'trash_burger'},
 	{description = 'An empty soda can.', weight = 20, image = 'trash_can'},
@@ -42,7 +41,6 @@ setmetatable(Items --[[@as table]], {
 ---@cast Items +fun(itemName: string): OxServerItem
 ---@cast Items +fun(): table<string, OxServerItem>
 
--- Support both names
 exports('Items', function(item) return getItem(nil, item) end)
 exports('ItemList', function(item) return getItem(nil, item) end)
 
@@ -95,7 +93,6 @@ CreateThread(function()
 						fileSize += 1
 
 						local itemStr = itemFormat:format(item.name, item.label, item.weight, item.stack, item.close, item.description and json.encode(item.description) or 'nil')
-						-- temporary solution for nil values
 						itemStr = itemStr:gsub('[%s]-[%w]+ = "?nil"?,?', '')
 						file[fileSize] = itemStr
 						ItemList[item.name] = item
@@ -348,7 +345,6 @@ local function Item(name, cb)
 end
 
 -----------------------------------------------------------------------------------------------
--- Serverside item functions
 -----------------------------------------------------------------------------------------------
 
 -- Item('testburger', function(event, item, inventory, slot, data)

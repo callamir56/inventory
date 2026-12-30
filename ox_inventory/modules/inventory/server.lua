@@ -492,7 +492,6 @@ function Inventory.CalculateWeight(items)
 	return weight
 end
 
--- This should be handled by frameworks, but sometimes isn't or is exploitable in some way.
 local activeIdentifiers = {}
 
 local function hasActiveInventory(playerId, owner)
@@ -511,7 +510,6 @@ local function hasActiveInventory(playerId, owner)
 			if endpoint then
 				DropPlayer(playerId, ("Character identifier '%s' is already active."):format(owner))
 
-                -- Supposedly still getting stuck? Print info and hope somebody reports back (lol)
 				print(('kicked player.%s (charid is already in use)'):format(playerId), json.encode({
 					oldId = activePlayer,
 					newId = playerId,
@@ -554,7 +552,6 @@ RegisterCommand('clearActiveIdentifier', function(source, args)
     if endpoint then
         DropPlayer(activePlayer, 'Kicked')
 
-        -- Supposedly still getting stuck? Print info and hope somebody reports back (lol)
         print(('kicked player.%s (clearActiveIdentifier)'):format(activePlayer), json.encode({
             oldId = activePlayer,
             charid = inventory.owner,
@@ -1792,7 +1789,6 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 			}
 
 			if toData and ((toData.name ~= fromData.name) or not toData.stack or (not table.matches(toData.metadata, fromData.metadata))) then
-				-- Swap items
 				local toWeight = not sameInventory and (toInventory.weight - toData.weight + fromData.weight) or 0
 				local fromWeight = not sameInventory and (fromInventory.weight + toData.weight - fromData.weight) or 0
 				hookPayload.action = 'swap'
@@ -1890,7 +1886,6 @@ lib.callback.register('ox_inventory:swapItems', function(source, data)
 					return false, 'cannot_carry'
 				end
 			elseif data.count <= fromData.count then
-				-- Move item to an empty slot
 				toData = table.clone(fromData)
 				toData.count = data.count
 				toData.slot = data.toSlot
@@ -2427,7 +2422,6 @@ local function saveInventories(clearInventories)
 
     for _, inv in pairs(Inventories) do
         if not inv.open and not inv.player then
-            -- clear inventory from memory if unused for x minutes, or on entity/netid mismatch
             if inv.type == 'glovebox' or inv.type == 'trunk' then
                 if NetworkGetEntityFromNetworkId(inv.netid) ~= inv.entityId then
                     Inventory.Remove(inv)
@@ -2690,7 +2684,6 @@ lib.callback.register('ox_inventory:removeAmmoFromWeapon', function(source, slot
 
 	if not item or not item.ammoname then return end
 	local specialAmmo = slotData.metadata.specialAmmo and { type = slotData.metadata.specialAmmo } or nil
-
 
 	if Inventory.AddItem(inventory, item.ammoname, slotData.metadata.ammo, specialAmmo) then
 		slotData.metadata.ammo = 0

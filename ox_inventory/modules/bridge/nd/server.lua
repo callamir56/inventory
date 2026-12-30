@@ -32,7 +32,6 @@ SetTimeout(500, function()
     end
 end)
 
--- Accounts that need to be synced with physical items
 server.accounts = {
     money = 0
 }

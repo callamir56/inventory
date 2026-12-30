@@ -86,7 +86,6 @@ end
 
 local ox_inventory = exports[shared.resource]
 -----------------------------------------------------------------------------------------------
--- Clientside item use functions
 -----------------------------------------------------------------------------------------------
 
 Item('bandage', function(data, slot)
@@ -170,7 +169,6 @@ Item('clothing', function(data, slot)
 					return ClearPedProp(cache.ped, metadata.prop)
 				end
 
-				-- { prop = 0, drawable = 2, texture = 1 } = grey beanie
 				SetPedPropIndex(cache.ped, metadata.prop, metadata.drawable, metadata.texture, false);
 			elseif metadata.component then
 				local drawable = GetPedDrawableVariation(cache.ped, metadata.component)
@@ -180,7 +178,6 @@ Item('clothing', function(data, slot)
 					return -- item matches (setup defaults so we can strip?)
 				end
 
-				-- { component = 4, drawable = 4, texture = 1 } = jeans w/ belt
 				SetPedComponentVariation(cache.ped, metadata.component, metadata.drawable, metadata.texture, 0);
 			end
 		end

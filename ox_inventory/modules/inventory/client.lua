@@ -5,7 +5,6 @@ local Inventory = {}
 Inventory.Dumpsters = lib.array:new(218085040, 666561306, -58485588, -206690185, 1511880420, 682791951)
 
 if shared.networkdumpsters then
-    -- Make sure dumpsters are frozen to ensure persistent position across clients
     SetInterval(function()
         local objects = GetGamePool('CObject')
 
@@ -235,7 +234,6 @@ function Inventory.GetSlotsWithItem(itemName, metadata, strict)
 
     if not inventory or not item then return end
 
-
     metadata = assertMetadata(metadata)
     local response = {}
     local n = 0
@@ -284,7 +282,6 @@ function Inventory.GetItemCount(itemName, metadata, strict)
         return item.count
     end
 
-
     metadata = assertMetadata(metadata)
     local count = 0
     local tablematch = strict and table.matches or table.contains
@@ -299,7 +296,6 @@ function Inventory.GetItemCount(itemName, metadata, strict)
 end
 
 exports('GetItemCount', Inventory.GetItemCount)
-
 
 local function openEvidence()
     client.openInventory('policeevidence')
